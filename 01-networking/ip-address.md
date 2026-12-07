@@ -25,7 +25,6 @@ Currently there are types of commonly used IP Addresses which are:
 - In some addresses `::` is used to shorten the run of zeros which can only be used once per address.
 
 ## Rough Working Idea
-Let's think we have laptop connected to the router which is connected to internet. When we open a website the device sends a data traffic with the source IP(User's Device IP) and Destination IP(Web server IP) to ther router. Then the router processes and analyze the traffic via `IP Addressing`[In which devices and networks are logically located] forwards the traffic to its destination server by `Routing`[Moves traffic to the destination IP].
 My laptop is connected to the router, which is connected to the internet. When I open a website:
 1. DNS turns the website name into the web server IP
 2. My device sends traffic with a source IP(My device IP) and destination IP(Web server IP) to the router
