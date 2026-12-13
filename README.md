@@ -14,4 +14,4 @@ My self-study notes, written in my own words. Each note has: concept → worked 
 
 ## Interactive demos
 
-- [OSI website visualizer](https://xX_ethicallearner_Xx.github.io/cybersec-notes/01-networking/osi-website-visualizer.html): built with Claude's help, then reviewed and tested by me
+- [OSI website visualizer](https://Ethicalstud008.github.io/cybersec-notes/01-networking/osi-website-visualizer.html): built with Claude's help, then reviewed and tested by me
