@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSI Model — Opening a Website</title>
+<style>
+  :root { --ink:#172033; --muted:#64748b; --line:#dbe3ef; --panel:#ffffff; --bg:#f3f6fb; --blue:#2563eb; --green:#0f9d70; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif; color:var(--ink); background:var(--bg) }
+  header { padding:25px 5vw 18px; background:#101c35; color:white }
+  header h1 { margin:0 0 5px; font-size:clamp(1.5rem,3vw,2.2rem) }
+  header p { margin:0; color:#cbd5e1 }
+  main { max-width:1100px; margin:24px auto; padding:0 18px }
+  .controls,.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 5px 20px #1720330a }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px }
+  button { border:0; border-radius:9px; padding:10px 15px; font-weight:650; cursor:pointer; background:var(--blue); color:white }
+  button.secondary { background:#e8eef9; color:#1e3a8a }
+  button:disabled { opacity:.45; cursor:not-allowed }
+  label { color:var(--muted); font-size:.9rem }
+  input { padding:9px 11px; border:1px solid var(--line); border-radius:8px; width:min(260px,60vw) }
+  .progress { height:8px; background:#e8edf5; border-radius:10px; overflow:hidden; margin:12px 0 4px }
+  .bar { height:100%; width:0%; background:linear-gradient(90deg,#2563eb,#10b981); transition:width .35s }
+  .layout { display:grid; grid-template-columns:1.15fr .85fr; gap:18px }
+  h2 { margin:0 0 12px; font-size:1.1rem }
+  .layer { display:grid; grid-template-columns:42px 1fr auto; gap:12px; align-items:center; border:1px solid var(--line); border-left:5px solid #94a3b8; border-radius:10px; padding:11px 12px; margin:8px 0; background:#fff; transition:.25s }
+  .layer.active { border-color:var(--blue); border-left-color:var(--blue); background:#eff6ff; transform:translateX(3px); box-shadow:0 3px 12px #2563eb18 }
+  .layer.done { border-left-color:var(--green); background:#f0fdf8 }
+  .num { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:#e9eef6; font-weight:800 }
+  .layer strong { display:block }
+  .layer small { color:var(--muted) }
+  .tag { font-size:.75rem; padding:4px 8px; border-radius:20px; background:#eef2f7; color:#475569; white-space:nowrap }
+  .active .tag { background:#dbeafe; color:#1d4ed8 }
+  .done .tag { background:#d1fae5; color:#047857 }
+  #explain { min-height:155px; color:#334155 }
+  #explain strong { color:#172033 }
+  #explain code { background:#eef2f7; padding:1px 5px; border-radius:5px; font-size:.88em; overflow-wrap:anywhere }
+  .packet { margin-top:14px; padding:12px; border-radius:10px; background:#101c35; color:#dbeafe; font: .86rem/1.6 ui-monospace,Consolas,monospace; overflow-wrap:anywhere }
+  .direction { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:.85rem; margin:10px 0 }
+  .note { margin-top:18px; color:var(--muted); font-size:.9rem }
+  .error { color:#b91c1c }
+  @media(max-width:760px){ .layout{grid-template-columns:1fr} .layer{grid-template-columns:36px 1fr}.tag{grid-column:2;justify-self:start} }
+</style>
+</head>
+<body>
+<header>
+  <h1>How the OSI Model Works When You Open a Website</h1>
+  <p>Follow a browser request down the layers, across the network, and back up to the browser.</p>
+</header>
+<main>
+  <section class="controls">
+    <label for="site">Website</label>
+    <input id="site" value="https://www.example.com" aria-label="Website URL">
+    <button id="start">▶ Start simulation</button>
+    <button id="next" class="secondary" disabled>Next step →</button>
+    <button id="reset" class="secondary">Reset</button>
+    <span id="stepLabel" style="margin-left:auto;color:#64748b">Ready</span>
+    <div style="flex-basis:100%" class="progress"><div id="bar" class="bar"></div></div>
+  </section>
+
+  <div class="layout">
+    <section class="card">
+      <h2>Seven OSI layers — browser to server</h2>
+      <div class="direction"><span>⬇ Encapsulation: request moves down</span><span>Server receives data</span></div>
+      <div id="layers"></div>
+      <div class="direction"><span>Server response</span><span>⬆ Decapsulation: response moves up</span></div>
+    </section>
+    <section class="card">
+      <h2>What is happening?</h2>
+      <div id="explain">Enter a website address, then press <strong>Start simulation</strong>. Step through the layers to see how the browser request is prepared and delivered.</div>
+      <div class="packet" id="packet">DATA → ready to be encapsulated</div>
+      <p class="note"><strong>Remember:</strong> the OSI model is a reference model. Real Internet protocols do not always map perfectly one-to-one to its seven layers.</p>
+      <p class="note"><strong>Demo values:</strong> the IP addresses, ports and MACs shown are illustrative. The server IP is made up from the website name using <code>203.0.113.x</code>, a range reserved for documentation. A real DNS lookup would return the site's actual IP.</p>
+    </section>
+  </div>
+  <section class="card" style="margin-top:18px">
+    <h2>Big picture</h2>
+    <p><strong>Browser → DNS lookup → TCP connection → TLS security → HTTP request → network transmission → web server → HTTP response → browser renders the page.</strong></p>
+    <p>DNS commonly uses UDP or TCP at the Transport layer; HTTPS commonly uses HTTP over TLS over TCP. HTTP/3 instead uses QUIC over UDP. This simplified animation illustrates the common HTTPS-over-TCP path.</p>
+  </section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+
+// Escape text before putting it into innerHTML (the website field is user input)
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Turn whatever the user typed into { host, secure, port, path }, or null if invalid
+function parseSite(raw){
+  let text = (raw || "").trim() || "https://www.example.com";
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) text = "https://" + text;   // "google.com" -> "https://google.com"
+  let u;
+  try { u = new URL(text); } catch(e){ return null; }
+  if(u.protocol !== "http:" && u.protocol !== "https:") return null;
+  if(!u.hostname) return null;
+  const secure = u.protocol === "https:";
+  return {
+    host: u.hostname,
+    secure,
+    port: u.port || (secure ? "443" : "80"),
+    path: (u.pathname || "/") + (u.search || "")
+  };
+}
+
+// Illustrative server IP from the documentation range 203.0.113.0/24, based on the host name
+function demoIp(host){
+  let h = 0;
+  for(const c of host) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return "203.0.113." + (h % 254 + 1);
+}
+
+const CLIENT_IP = "192.168.1.10", ROUTER_IP = "192.168.1.1", CLIENT_PORT = "51234";
+
+function buildLayers(s){
+  const host = esc(s.host), path = esc(s.path), ip = demoIp(s.host);
+  const proto = s.secure ? "HTTPS" : "HTTP";
+  return [
+   {n:7,name:"Application",tag:"HTTP / HTTPS, DNS",
+    short:`Builds the ${proto} request for ${host}.`,
+    desc:`First, DNS looks up <code>${host}</code> and returns its IP address (here the illustrative <code>${ip}</code>). Then the browser creates the ${proto} request <code>GET ${path}</code> with the header <code>Host: ${host}</code>.`,
+    packet:`Application data: HTTP GET ${s.path} (Host: ${s.host})`},
+   {n:6,name:"Presentation",tag:"TLS, encryption, format",
+    short: s.secure ? "TLS encrypts the data." : "Plain HTTP, no encryption.",
+    desc: s.secure
+      ? `Data representation is handled here in the OSI model. Because you used <code>https://</code>, TLS encrypts the HTTP data for <code>${host}</code> and helps authenticate the server. Compression and character encoding are also presentation-type functions.`
+      : `Data representation is handled here in the OSI model. Because you used <code>http://</code>, there is <strong>no TLS</strong>: the request to <code>${host}</code> stays readable to anyone who can see the traffic on its path. Try the same site with <code>https://</code> to compare.`,
+    packet: s.secure ? "Encrypted application data (TLS record)" : "Unencrypted application data (plain text)"},
+   {n:5,name:"Session",tag:"Session management",
+    short:"Manages the dialog between applications.",
+    desc:`This conceptual layer manages communication sessions: establishing, maintaining, and ending dialog between the browser and <code>${host}</code>. In modern Internet stacks, these functions are usually handled by application protocols and libraries rather than a separate Session-layer protocol.`,
+    packet: s.secure ? "Secure application session" : "Application session"},
+   {n:4,name:"Transport",tag:"TCP, ports",
+    short:`TCP connects to port ${esc(s.port)}.`,
+    desc:`TCP provides a reliable, ordered byte stream. After the 3-way handshake (SYN, SYN-ACK, ACK), the browser sends from a temporary source port (here <code>${CLIENT_PORT}</code>) to destination port <code>${esc(s.port)}</code> on <code>${host}</code> (normally 443 for HTTPS, 80 for HTTP). TCP divides the stream into segments and handles acknowledgements and retransmission.`,
+    packet:`TCP segment: source port ${CLIENT_PORT} → destination port ${s.port}`},
+   {n:3,name:"Network",tag:"IP, routing",
+    short:"IP adds source and destination addresses.",
+    desc:`IP adds the source IP (your device, <code>${CLIENT_IP}</code>) and the destination IP (<code>${ip}</code>, the server for <code>${host}</code>). Routers examine the destination IP and forward packets between networks toward the server.`,
+    packet:`IP packet: ${CLIENT_IP} → ${ip}`},
+   {n:2,name:"Data Link",tag:"Ethernet, Wi-Fi, MAC",
+    short:"The packet is placed in a local frame.",
+    desc:`The packet is placed inside a local-link frame, such as Wi-Fi or Ethernet. The frame uses MAC addresses to reach only the <strong>next hop</strong>, which is your router (<code>${ROUTER_IP}</code>), not the server itself. The IP addresses stay the same all the way, but the MAC addresses change at every hop.`,
+    packet:"Wi-Fi / Ethernet frame: my device MAC → router MAC (next hop)"},
+   {n:1,name:"Physical",tag:"Radio, cable, bits",
+    short:"The frame is sent as raw bits.",
+    desc:`The frame is transmitted as bits over the physical medium: radio waves for Wi-Fi, electrical signals over copper, or light pulses through fibre.`,
+    packet:"Bits: 010101… travelling over the medium"}
+  ];
+}
+
+let site = parseSite(el("site").value);
+let layers = buildLayers(site);
+let index = -1, phase = "request", running = false;
+
+function renderLayers(){
+ el("layers").innerHTML = layers.map((l,i)=>`<div class="layer" id="layer${i}">
+   <div class="num">${l.n}</div><div><strong>Layer ${l.n}: ${l.name}</strong><small>${l.short}</small></div><span class="tag">${l.tag}</span>
+ </div>`).join("");
+}
+function setLayer(i){
+ layers.forEach((_,j)=>{const node=el("layer"+j);node.className="layer"+(j===i?" active":(phase==="response" ? (j>i?" done":"") : (j<i?" done":"")));});
+ const l=layers[i];
+ el("explain").innerHTML=`<strong>Layer ${l.n} — ${l.name}</strong><br>${phase==="request" ? l.desc : responseText(l)} `;
+ el("packet").textContent=(phase==="request"?"↓ Encapsulating: ":"↑ Decapsulating: ")+l.packet;
+ const completed=phase==="request"?i+1:7+(7-i);
+ el("bar").style.width=(completed/14*100)+"%";
+ el("stepLabel").textContent=`${phase==="request"?"Request":"Response"} · Layer ${l.n} of 7`;
+}
+function responseText(l){
+ return `The response from <code>${esc(site.host)}</code> travels back through the network. At this layer, the receiving system processes the corresponding ${l.name.toLowerCase()}-layer information and passes the useful data upward. ${l.desc}`;
+}
+function start(){
+ const parsed = parseSite(el("site").value);
+ if(!parsed){
+  el("explain").innerHTML='<span class="error"><strong>That doesn\'t look like a valid website.</strong></span><br>Try something like <code>example.com</code> or <code>https://www.example.com/page</code>.';
+  return false;
+ }
+ site = parsed; layers = buildLayers(site); renderLayers();
+ index=0;phase="request";running=true;el("next").disabled=false;setLayer(index);
+ return true;
+}
+function next(){
+ if(!running)return;
+ if(phase==="request" && index<6){index++;setLayer(index);return;}
+ if(phase==="request" && index===6){phase="response";index=6;setLayer(index);return;}
+ if(phase==="response" && index>0){index--;setLayer(index);return;}
+ running=false;el("next").disabled=true;el("stepLabel").textContent="Complete";el("bar").style.width="100%";
+ el("explain").innerHTML=`<strong>Website loaded!</strong><br>The browser receives the response data from <code>${esc(site.host)}</code>, interprets the HTML/CSS/JavaScript, and renders the page. The process may repeat for images, stylesheets, scripts, fonts, and API requests.`;
+ el("packet").textContent="Page resources received → browser renders the website";
+}
+function reset(){
+ index=-1;phase="request";running=false;el("next").disabled=true;el("bar").style.width="0%";el("stepLabel").textContent="Ready";
+ el("explain").innerHTML='Enter a website address, then press <strong>Start simulation</strong>. Step through the layers to see how the browser request is prepared and delivered.';
+ el("packet").textContent="DATA → ready to be encapsulated";
+ layers.forEach((_,i)=>el("layer"+i).className="layer");
+}
+
+// Start: reset the screen, then run (start() shows an error message if the input is invalid)
+el("start").addEventListener("click",()=>{ reset(); start(); });
+el("next").addEventListener("click",next);
+el("reset").addEventListener("click",reset);
+
+// If the user edits the website while a simulation is running, update the current step live
+el("site").addEventListener("input",()=>{
+ if(!running) return;
+ const parsed = parseSite(el("site").value);
+ if(!parsed) return;
+ site = parsed; layers = buildLayers(site); renderLayers(); setLayer(index);
+});
+
+renderLayers();
+</script>
+</body>
+</html>
