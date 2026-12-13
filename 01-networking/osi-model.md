@@ -95,7 +95,7 @@ Source Device --(DATA)-->   APPLICATION LAYER               APPLICATION LAYER  -
                                (LAYER 1)    ---(BITS)--->       (LAYER 1)
                                 
 ```
-- - Interactive demo: [OSI website visualizer](https://xX_ethicallearner_Xx.github.io/cybersec-notes/01-networking/osi-website-visualizer.html)
+- - Interactive demo: [OSI website visualizer](https://Ethicalstud008.github.io/cybersec-notes/01-networking/osi-website-visualizer.html)
 
 ## Cybersecurity Relevance
 - In cybersecurity investigation or analysis it helps in concising the field of investigation for issue identification in which layer 
