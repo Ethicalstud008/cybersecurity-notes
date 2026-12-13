@@ -11,3 +11,7 @@ My self-study notes, written in my own words. Each note has: concept → worked 
 - [x] TryHackMe Pre-Security
 - [x] Networking fundamentals
 - [ ] OverTheWire Bandit
+
+## Interactive demos
+
+- [OSI website visualizer](https://xX_ethicallearner_Xx.github.io/cybersec-notes/01-networking/osi-website-visualizer.html): built with Claude's help, then reviewed and tested by me
