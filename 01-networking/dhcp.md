@@ -5,9 +5,9 @@
 - It automatically provides the network configurations such as IP address, subnet mask, gateaway and DNS server
 - It also assigns the DNS server for a network
 
-| DHCP | Manual Configuration |
+| Manual Configuration || DHCP 
 |---|---|
-| Automatically provides configuration to the device | Each device needs to be configured manually |
+| Each device needs to be configured manually || Automatically provides configuration to the device 
 | Consumes more time | Takes less time |
 | High chances of error | Less chances of error |
 | IP address can cause conflicts | Prevents IP address conflicts |
